@@ -1,0 +1,58 @@
+{
+  "_comment": "Черновик формы конфига клиента конвейера. Поля — то, что сейчас зашито под L'épatage (docs/core-pipeline.md, раздел 2). Значения — пример условной ювелирной мастерской, не реальный клиент.",
+  "company": {
+    "code": "example-jewellery",
+    "wire_prefix": "exj",
+    "timezone": "Europe/Moscow",
+    "locale": "ru"
+  },
+  "brand": {
+    "name": "Пример",
+    "contacts": {"telegram": "@example", "email": "hello@example.com"},
+    "seller": "реквизиты — только из документов клиента, не выдумывать"
+  },
+  "region": {
+    "code": "ru",
+    "data_residency": "ru",
+    "processors": []
+  },
+  "storefront": {"enabled": false},
+  "materials": {
+    "kinds": ["metal", "stone", "chain", "findings", "packaging", "other"],
+    "lot_fields": {
+      "metal": ["probe", "supplier_batch"],
+      "stone": ["carat", "grade", "certificate"]
+    }
+  },
+  "production": {
+    "default_steps": [
+      {"name": "Литьё", "role": "maker"},
+      {"name": "Монтировка", "role": "maker"},
+      {"name": "Закрепка камней", "role": "maker"},
+      {"name": "Полировка", "role": "maker"},
+      {"name": "Проверка качества", "role": null}
+    ]
+  },
+  "roles": {
+    "owner": "Владелец",
+    "manager": "Менеджер",
+    "maker": "Мастер",
+    "sales": "Продажи"
+  },
+  "products": {
+    "custom_fields": ["ring_size", "engraving"]
+  },
+  "delivery": {
+    "pickup_points": []
+  },
+  "payments": {
+    "provider": "manual",
+    "currencies": ["RUB"]
+  },
+  "bot": {
+    "enabled": true,
+    "languages": ["ru"],
+    "persona_file": "SOUL.md"
+  },
+  "accounting": {"onec": false}
+}
