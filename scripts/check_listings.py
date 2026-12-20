@@ -1,6 +1,7 @@
-"""Прогоняет тексты для публикации из docs/listings.md через предохранители харнесса.
+"""Прогоняет тексты для публикации (блоки ```text) через предохранители харнесса.
 
-    python scripts/check_listings.py
+    python scripts/check_listings.py                      # docs/listings.md
+    python scripts/check_listings.py docs/instagram.md
 
 Проверяет запрещённые обещания, жаргон и цены не из списка (configs/agency.json).
 Длину не проверяет: у бирж свои ограничения, смотреть в форме.
@@ -34,7 +35,8 @@ def main() -> int:
     cfg = AgentConfig.load(ROOT / "configs" / "agency.json")
     cfg = dataclasses.replace(cfg, max_chars=10_000, banned_patterns=cfg.banned_patterns + EN_BANNED)
     bad = 0
-    found = blocks((ROOT / "docs" / "listings.md").read_text(encoding="utf-8"))
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "listings.md"
+    found = blocks(path.read_text(encoding="utf-8"))
     for i, text in enumerate(found, 1):
         # Отрицание «чего не обещаю: новых покупателей» — честная оговорка, а не обещание.
         probe = re.sub(r"(?:Чего не обещаю|What I do not promise)[^\n]*", "", text)
